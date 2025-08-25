@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "C/C++: 编译 C 和 C++ 文件",
+            "command": "g++",  // 使用 g++ 编译器
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${workspaceFolder}/src/main.c",  // C 文件
+                "${workspaceFolder}/src/main.cpp", // C++ 文件
+                "-o",
+                "${workspaceFolder}/bin/output.exe",  // 输出的可执行文件
+                "-lstdc++"  // 链接 C++ 标准库
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/src"
+            },
+            "detail": "编译 C 和 C++ 文件"
+        }
+    ]
+}
